@@ -1,8 +1,8 @@
 /* ==========================================================================
    PixDex — colorAndPoint.js
-   Modul 4 (Konversi Warna & Biner Manual),
-   Modul 5 (Operasi Titik: Brightness, Contrast, Invers),
-   dan tambahan silabus: Sampling/Resampling & Kuantisasi Intensitas.
+   Konversi Warna & Biner Manual,
+   Operasi Titik (Brightness, Contrast, Invers),
+   serta Sampling/Resampling & Kuantisasi Intensitas.
    Seluruh fungsi bersifat non-destruktif (mengembalikan ImageData baru).
    ========================================================================== */
 (function () {
@@ -35,7 +35,7 @@
   }
 
   /**
-   * Modul 4: Konversi citra berwarna menjadi Grayscale.
+   * Konversi citra berwarna menjadi Grayscale.
    */
   function applyGrayscale(src, method) {
     var out = new ImageData(new Uint8ClampedArray(src.data), src.width, src.height);
@@ -52,7 +52,7 @@
   }
 
   /**
-   * Modul 4: Binerisasi manual dengan ambang batas threshold 0–255.
+   * Binerisasi manual dengan ambang batas threshold 0–255.
    * Rumus: if gray >= T -> 255, else 0.
    */
   function applyManualBinary(src, threshold) {
@@ -71,7 +71,7 @@
   }
 
   /**
-   * Modul 5: Brightness (penambahan konstanta beta -100 s.d. +100).
+   * Brightness (penambahan konstanta beta -100 s.d. +100).
    * Rumus: P' = clamp(P + beta)
    */
   function applyBrightness(src, beta) {
@@ -88,7 +88,7 @@
   }
 
   /**
-   * Modul 5: Contrast dengan faktor standar berbasis rentang -100 s.d. +100.
+   * Contrast dengan faktor standar berbasis rentang -100 s.d. +100.
    * Rumus: factor = (259 * (c + 255)) / (255 * (259 - c))
    *        P' = clamp(128 + factor * (P - 128))
    */
@@ -107,7 +107,7 @@
   }
 
   /**
-   * Modul 5: Invers / Negatif citra.
+   * Invers / Negatif citra.
    * Rumus: P' = 255 - P untuk setiap kanal R, G, B.
    */
   function applyNegative(src) {
@@ -123,7 +123,7 @@
   }
 
   /**
-   * Silabus: Sampling / Resampling spasial (efek ukuran piksel blok 1x s.d. 16x).
+   * Sampling / Resampling spasial (efek ukuran piksel blok 1x s.d. 16x).
    * Mengambil sampel satu titik perwakilan untuk setiap blok berukuran faktor x faktor.
    */
   function applyResampling(src, blockFactor) {
@@ -163,7 +163,7 @@
   }
 
   /**
-   * Silabus: Kuantisasi level intensitas/warna (2, 4, 8, 16, 32, 256 level).
+   * Kuantisasi level intensitas/warna (2, 4, 8, 16, 32, 256 level).
    * Rumus: P' = round((P / 255) * (L - 1)) * (255 / (L - 1))
    */
   function applyQuantization(src, levels) {

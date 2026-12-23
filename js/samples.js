@@ -238,10 +238,10 @@
     ctx.fillStyle = '#1E1B18';
     ctx.textAlign = 'center';
     ctx.font = 'bold 42px "Trebuchet MS", Georgia, serif';
-    ctx.fillText('PIXDEX PCD 2026', W / 2, 108);
+    ctx.fillText('PIXDEX WEB LAB', W / 2, 108);
 
     ctx.font = 'bold 20px "Courier New", monospace';
-    ctx.fillText('UNILA PSDKU WAY KANAN • KEL. 4', W / 2, 146);
+    ctx.fillText('UNILA PSDKU WAY KANAN', W / 2, 146);
 
     // Garis pemisah
     ctx.fillRect(68, 166, W - 136, 5);
@@ -249,7 +249,7 @@
     // Isi teks kontras
     ctx.textAlign = 'left';
     ctx.font = 'bold 26px "Trebuchet MS", sans-serif';
-    ctx.fillText('Laporan Uji Segmentasi', 68, 214);
+    ctx.fillText('Contoh Uji Segmentasi', 68, 214);
 
     ctx.font = 'bold 19px "Courier New", monospace';
     ctx.fillText('1. Grayscale BT.601', 68, 254);
@@ -263,7 +263,7 @@
     ctx.textAlign = 'center';
     ctx.font = 'bold 20px "Courier New", monospace';
     ctx.fillText('LULUS', 429, 256);
-    ctx.fillText('MOD 11', 429, 286);
+    ctx.fillText('OTSU', 429, 286);
 
     // Ambil buffer piksel untuk menyuntikkan noise bintik deterministik
     var img = ctx.getImageData(0, 0, W, H);

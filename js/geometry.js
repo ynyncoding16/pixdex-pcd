@@ -1,6 +1,6 @@
 /* ==========================================================================
    PixDex — geometry.js
-   Modul 7: Transformasi Geometri Citra Digital
+   Transformasi Geometri Citra Digital
    Translasi X/Y, Rotasi (poros Tengah Objek / Origin 0,0), Scale X/Y,
    Mirror Horizontal/Vertikal, serta input langsung Matriks Affine 3x3.
    Seluruh operasi WAJIB dibungkus ctx.save() dan ctx.restore().
@@ -19,7 +19,7 @@
   }
 
   /**
-   * Modul 7: Menerapkan gabungan transformasi geometri (Translasi, Rotasi,
+   * Menerapkan gabungan transformasi geometri (Translasi, Rotasi,
    * Scale, dan Mirror) menggunakan canvas transform terisolasi ctx.save()/restore().
    */
   function applyGeometry(src, params) {
@@ -72,7 +72,7 @@
   }
 
   /**
-   * Modul 7: Transformasi Matriks Affine 3x3 langsung.
+   * Transformasi Matriks Affine 3x3 langsung.
    * [ x' ]   [ a  c  e ] [ x ]
    * [ y' ] = [ b  d  f ] [ y ]
    * [ 1  ]   [ 0  0  1 ] [ 1 ]

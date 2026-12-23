@@ -1,6 +1,6 @@
 /* ==========================================================================
    PixDex — histogramAndBmp.js
-   Modul 6:
+   Histogram 256-level & Parser Biner BMP 24-Bit:
    1. Perhitungan & render Histogram 256-level (Grayscale BT.601 / RGB Overlay)
       dengan garis batas merah opsional (T dari Threshold / Otsu).
    2. Parser heksadesimal file BMP 24-bit nyata berbasis DataView/ArrayBuffer
@@ -171,7 +171,7 @@
   }
 
   /**
-   * Modul 6: Parser biner BMP 24-bit nyata memakai DataView dari ArrayBuffer.
+   * Parser biner BMP 24-bit nyata memakai DataView dari ArrayBuffer.
    */
   function parseBmpHeader(arrayBuffer) {
     if (!arrayBuffer || arrayBuffer.byteLength < 54) {

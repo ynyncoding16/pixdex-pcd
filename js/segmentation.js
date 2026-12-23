@@ -1,6 +1,6 @@
 /* ==========================================================================
    PixDex — segmentation.js
-   Modul 11: Segmentasi Citra & Metode Otsu Otomatis
+   Segmentasi Citra & Metode Otsu Otomatis
    - Global Thresholding manual (0–255) + Invers Objek Gelap (gray < T)
    - Metode Otsu: maksimalkan sigma_B^2(T) = w0 * w1 * (mu0 - mu1)^2
    - Statistik objek vs latar + klasifikasi sederhana bentuk histogram
@@ -204,7 +204,7 @@
       {
         type: 'grayscale',
         label: 'Grayscale BT.601',
-        module: 'Mod 4',
+        module: 'Warna',
         summary: 'Luminance standar',
         enabled: true,
         params: { method: 'bt601' }
@@ -212,7 +212,7 @@
       {
         type: 'threshold',
         label: shouldInvert ? 'Otsu + Invers Objek Gelap' : 'Otsu Auto Threshold',
-        module: 'Mod 11',
+        module: 'Otsu',
         summary: 'T otomatis = ' + otsu.threshold,
         enabled: true,
         params: {
@@ -224,7 +224,7 @@
       {
         type: 'morphology',
         label: 'Opening 3×3',
-        module: 'Mod 10',
+        module: 'Morfologi',
         summary: 'Bersihkan bintik latar',
         enabled: true,
         params: { operation: 'opening', seSize: 3, seShape: 'square' }
@@ -232,7 +232,7 @@
       {
         type: 'morphology',
         label: 'Closing 3×3',
-        module: 'Mod 10',
+        module: 'Morfologi',
         summary: 'Tutup lubang huruf',
         enabled: true,
         params: { operation: 'closing', seSize: 3, seShape: 'square' }

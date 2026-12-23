@@ -58,7 +58,7 @@
 
     // Info visual aktif untuk panel "Intip Dapur"
     activeFormula: {
-      title: 'Buffer Piksel RGBA (Modul 2 & 3)',
+      title: 'Buffer Piksel RGBA',
       formula: 'indeks = (y * W + x) * 4  ->  [R, G, B, A]\nKoordinat (0, 0) berada di pojok kiri atas.',
       matrix: null,
       matrixCols: 3,

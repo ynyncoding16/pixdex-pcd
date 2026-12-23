@@ -2,7 +2,7 @@
    PixDex — app.js
    Orchestrator UI utama: tab folder, slider sinkron input angka,
    pipeline non-destruktif, Before/After slider, Pixel Inspector,
-   Histogram & BMP inspector, Contact Sheet, Panduan Modul, dan scroll-spy.
+   Histogram & BMP inspector, Contact Sheet, Panduan Metode, dan scroll-spy.
    ========================================================================== */
 (function () {
   'use strict';
@@ -183,7 +183,7 @@
           histCtrl.addLayer({
             type: 'edge',
             label: 'Deteksi Tepi Sobel',
-            module: 'Mod 9',
+            module: 'Gradien',
             summary: 'M = hypot(Gx, Gy)',
             params: { operator: 'sobel', threshold: 60, binarize: false }
           });
@@ -609,7 +609,7 @@
 
   function resetFormulaToDefault() {
     state.activeFormula = {
-      title: 'Buffer Piksel RGBA (Modul 2 & 3)',
+      title: 'Buffer Piksel RGBA',
       formula: 'indeks = (y * W + x) * 4  ->  [R, G, B, A]\nKoordinat (0, 0) berada di pojok kiri atas.',
       matrix: null,
       matrixCols: 3
@@ -619,7 +619,7 @@
   function setFormulaForConv(type) {
     var def = filterMod.CONV_KERNELS[type] || filterMod.CONV_KERNELS.gaussian;
     state.activeFormula = {
-      title: 'Kernel ' + def.name + ' (Modul 8)',
+      title: 'Kernel ' + def.name,
       formula: def.formula + (def.divisor > 1 ? '\nPembagi: / ' + def.divisor : ''),
       matrix: def.kernel,
       matrixCols: 3,
@@ -630,7 +630,7 @@
   function setFormulaForEdge(op, binarize) {
     var meta = filterMod.EDGE_META[op] || filterMod.EDGE_META.sobel;
     state.activeFormula = {
-      title: 'Operator ' + meta.name + ' (Modul 9)',
+      title: 'Operator ' + meta.name,
       formula: meta.formula + (binarize ? '\nOutput: Binerisasi tepi' : '\nOutput: Gradien abu-abu murni'),
       matrix: meta.gx,
       matrixCols: meta.cols,
@@ -642,7 +642,7 @@
   function setFormulaForSE(op, size, shape) {
     var se = morphMod.buildStructuringElement(size, shape);
     state.activeFormula = {
-      title: morphMod.OP_LABELS[op] + ' — SE ' + se.size + '×' + se.size + ' (Modul 10)',
+      title: morphMod.OP_LABELS[op] + ' — SE ' + se.size + '×' + se.size,
       formula: (op === 'erosion'
         ? 'Erosi (AND): 1 jika semua piksel aktif SE bernilai 1'
         : op === 'dilation'
@@ -827,19 +827,19 @@
 
     if (tabId === 'color') {
       els.activeControlTitle.textContent = '🎛 Dasar & Warna';
-      els.activeControlPill.textContent = 'Mod 4–5';
+      els.activeControlPill.textContent = 'Warna';
       renderTabColor();
     } else if (tabId === 'geometry') {
       els.activeControlTitle.textContent = '📐 Geometri';
-      els.activeControlPill.textContent = 'Mod 7';
+      els.activeControlPill.textContent = 'Geometri';
       renderTabGeometry();
     } else if (tabId === 'filter') {
       els.activeControlTitle.textContent = '✨ Filter & Tepi';
-      els.activeControlPill.textContent = 'Mod 8–9';
+      els.activeControlPill.textContent = 'Spasial';
       renderTabFilter();
     } else {
       els.activeControlTitle.textContent = '🧩 Morfologi & Otsu';
-      els.activeControlPill.textContent = 'Mod 10–11';
+      els.activeControlPill.textContent = 'Bentuk';
       renderTabMorph();
     }
   }
@@ -847,7 +847,7 @@
   function renderTabColor() {
     els.tabControlsContainer.innerHTML =
       '<div class="control-group">' +
-        '<div class="control-group__header"><h4 class="control-group__title">Konversi Grayscale</h4><span class="module-pill">Mod 4</span></div>' +
+        '<div class="control-group__header"><h4 class="control-group__title">Konversi Grayscale</h4><span class="module-pill">Warna</span></div>' +
         '<select id="selGrayMethod" class="select-input">' +
           '<option value="bt601"' + (uiParams.grayMethod === 'bt601' ? ' selected' : '') + '>Luminance ITU-R BT.601 (Default)</option>' +
           '<option value="average"' + (uiParams.grayMethod === 'average' ? ' selected' : '') + '>Average (R+G+B)/3</option>' +
@@ -858,14 +858,14 @@
       '</div>' +
 
       '<div class="control-group">' +
-        '<div class="control-group__header"><h4 class="control-group__title">Biner Manual</h4><span class="module-pill">Mod 4</span></div>' +
+        '<div class="control-group__header"><h4 class="control-group__title">Biner Manual</h4><span class="module-pill">Warna</span></div>' +
         '<label class="control-label"><span>Ambang Threshold (0–255)</span></label>' +
         '<div class="slider-row"><input type="range" id="rngBinT" min="0" max="255" value="' + uiParams.binaryT + '"/><input type="number" id="numBinT" class="num-input" min="0" max="255" value="' + uiParams.binaryT + '"/></div>' +
         '<button type="button" class="btn btn--sm btn--block" id="btnApplyBin">Kunci Biner Manual</button>' +
       '</div>' +
 
       '<div class="control-group">' +
-        '<div class="control-group__header"><h4 class="control-group__title">Operasi Titik</h4><span class="module-pill">Mod 5</span></div>' +
+        '<div class="control-group__header"><h4 class="control-group__title">Operasi Titik</h4><span class="module-pill">Titik</span></div>' +
         '<label class="control-label"><span>Brightness (β)</span></label>' +
         '<div class="slider-row"><input type="range" id="rngBright" min="-100" max="100" value="' + uiParams.brightness + '"/><input type="number" id="numBright" class="num-input" min="-100" max="100" value="' + uiParams.brightness + '"/></div>' +
         '<label class="control-label"><span>Contrast</span></label>' +
@@ -874,7 +874,7 @@
       '</div>' +
 
       '<div class="control-group">' +
-        '<div class="control-group__header"><h4 class="control-group__title">Sampling &amp; Kuantisasi</h4><span class="module-pill">Silabus</span></div>' +
+        '<div class="control-group__header"><h4 class="control-group__title">Sampling &amp; Kuantisasi</h4><span class="module-pill">Diskrit</span></div>' +
         '<label class="control-label"><span>Resampling Blok (1×–16×)</span></label>' +
         '<div class="slider-row"><input type="range" id="rngResample" min="1" max="16" value="' + uiParams.resampleFactor + '"/><input type="number" id="numResample" class="num-input" min="1" max="16" value="' + uiParams.resampleFactor + '"/></div>' +
         '<label class="control-label"><span>Kuantisasi Level Warna</span></label>' +
@@ -893,12 +893,12 @@
       histCtrl.addLayer({
         type: 'grayscale',
         label: 'Grayscale ' + colorMod.GRAY_LABELS[m],
-        module: 'Mod 4',
+        module: 'Warna',
         summary: m,
         params: { method: m }
       });
       state.activeFormula = {
-        title: 'Grayscale ' + colorMod.GRAY_LABELS[m] + ' (Modul 4)',
+        title: 'Grayscale ' + colorMod.GRAY_LABELS[m],
         formula: m === 'bt601'
           ? 'Y = 0.299·R + 0.587·G + 0.114·B'
           : m === 'rec709'
@@ -916,12 +916,12 @@
       histCtrl.upsertLiveLayer({
         type: 'binary',
         label: 'Biner Manual T=' + v,
-        module: 'Mod 4',
+        module: 'Warna',
         summary: 'BT.601 >= ' + v,
         params: { threshold: v }
       }, false);
       state.activeFormula = {
-        title: 'Binerisasi Manual (Modul 4)',
+        title: 'Binerisasi Manual',
         formula: 'if (0.299R + 0.587G + 0.114B) >= ' + v + ' -> 255\nelse -> 0',
         matrix: null
       };
@@ -932,7 +932,7 @@
       histCtrl.addLayer({
         type: 'binary',
         label: 'Biner Manual T=' + uiParams.binaryT,
-        module: 'Mod 4',
+        module: 'Warna',
         summary: 'BT.601 >= ' + uiParams.binaryT,
         params: { threshold: uiParams.binaryT }
       });
@@ -944,12 +944,12 @@
       histCtrl.upsertLiveLayer({
         type: 'brightness',
         label: 'Brightness ' + (v >= 0 ? '+' : '') + v,
-        module: 'Mod 5',
+        module: 'Titik',
         summary: 'β = ' + v,
         params: { beta: v }
       }, false);
       state.activeFormula = {
-        title: 'Brightness (Modul 5)',
+        title: 'Brightness',
         formula: 'P\' = clamp(P + (' + v + '), 0, 255)',
         matrix: null
       };
@@ -961,12 +961,12 @@
       histCtrl.upsertLiveLayer({
         type: 'contrast',
         label: 'Contrast ' + (v >= 0 ? '+' : '') + v,
-        module: 'Mod 5',
+        module: 'Titik',
         summary: 'level = ' + v,
         params: { contrast: v }
       }, false);
       state.activeFormula = {
-        title: 'Contrast (Modul 5)',
+        title: 'Contrast',
         formula: 'P\' = clamp(128 + factor · (P − 128))\nlevel = ' + v,
         matrix: null
       };
@@ -977,12 +977,12 @@
       histCtrl.addLayer({
         type: 'negative',
         label: 'Invers / Negatif',
-        module: 'Mod 5',
+        module: 'Titik',
         summary: '255 − P',
         params: {}
       });
       state.activeFormula = {
-        title: 'Negatif / Invers (Modul 5)',
+        title: 'Negatif / Invers',
         formula: 'R\' = 255 − R\nG\' = 255 − G\nB\' = 255 − B',
         matrix: null
       };
@@ -994,12 +994,12 @@
       histCtrl.upsertLiveLayer({
         type: 'resample',
         label: 'Resampling ' + v + '×',
-        module: 'Silabus',
+        module: 'Diskrit',
         summary: 'blok ' + v + '×' + v + ' px',
         params: { factor: v }
       }, false);
       state.activeFormula = {
-        title: 'Resampling Spasial (Silabus)',
+        title: 'Resampling Spasial',
         formula: 'Ukuran blok sampel = ' + v + ' × ' + v + ' piksel\nResolusi efektif turun menjadi 1/' + v,
         matrix: null
       };
@@ -1016,12 +1016,12 @@
         histCtrl.upsertLiveLayer({
           type: 'quantize',
           label: 'Kuantisasi ' + lv + ' level',
-          module: 'Silabus',
+          module: 'Diskrit',
           summary: lv + ' tingkat/kanal',
           params: { levels: lv }
         }, false);
         state.activeFormula = {
-          title: 'Kuantisasi ' + lv + ' Level (Silabus)',
+          title: 'Kuantisasi ' + lv + ' Level',
           formula: 'P\' = round((P / 255) · ' + (lv - 1) + ') · ' + (255 / (lv - 1)).toFixed(2),
           matrix: null
         };
@@ -1033,7 +1033,7 @@
   function renderTabGeometry() {
     els.tabControlsContainer.innerHTML =
       '<div class="control-group">' +
-        '<div class="control-group__header"><h4 class="control-group__title">Translasi &amp; Rotasi</h4><span class="module-pill">Mod 7</span></div>' +
+        '<div class="control-group__header"><h4 class="control-group__title">Translasi &amp; Rotasi</h4><span class="module-pill">Geometri</span></div>' +
         '<label class="control-label"><span>Translasi X (px)</span></label>' +
         '<div class="slider-row"><input type="range" id="rngTx" min="-200" max="200" value="' + uiParams.translateX + '"/><input type="number" id="numTx" class="num-input" min="-200" max="200" value="' + uiParams.translateX + '"/></div>' +
         '<label class="control-label"><span>Translasi Y (px)</span></label>' +
@@ -1048,7 +1048,7 @@
       '</div>' +
 
       '<div class="control-group">' +
-        '<div class="control-group__header"><h4 class="control-group__title">Skala &amp; Mirror</h4><span class="module-pill">Mod 7</span></div>' +
+        '<div class="control-group__header"><h4 class="control-group__title">Skala &amp; Mirror</h4><span class="module-pill">Geometri</span></div>' +
         '<label class="control-label"><span>Scale X (0.2–2.5)</span></label>' +
         '<div class="slider-row"><input type="range" id="rngSx" min="0.2" max="2.5" step="0.05" value="' + uiParams.scaleX + '"/><input type="number" id="numSx" class="num-input" min="0.2" max="2.5" step="0.05" value="' + uiParams.scaleX + '"/></div>' +
         '<label class="control-label"><span>Scale Y (0.2–2.5)</span></label>' +
@@ -1081,7 +1081,7 @@
       histCtrl.upsertLiveLayer({
         type: 'geometry',
         label: 'Geometri (' + uiParams.rotateDeg + '°)',
-        module: 'Mod 7',
+        module: 'Geometri',
         summary: 'T(' + uiParams.translateX + ',' + uiParams.translateY + ') S(' + uiParams.scaleX + ',' + uiParams.scaleY + ')',
         params: {
           translateX: uiParams.translateX,
@@ -1095,7 +1095,7 @@
         }
       }, false);
       state.activeFormula = {
-        title: 'Transformasi Geometri (Modul 7)',
+        title: 'Transformasi Geometri',
         formula: 'ctx.save()\nporos: ' + (uiParams.pivot === 'origin' ? 'Origin (0,0)' : 'Tengah Objek (W/2, H/2)') +
           '\nrotasi = ' + uiParams.rotateDeg + '° (' + ((uiParams.rotateDeg * Math.PI) / 180).toFixed(3) + ' rad)\nctx.restore()',
         matrix: null
@@ -1153,7 +1153,7 @@
       histCtrl.addLayer({
         type: 'affine',
         label: 'Matriks Affine 3×3',
-        module: 'Mod 7',
+        module: 'Geometri',
         summary: '[' + uiParams.affA + ',' + uiParams.affB + ',' + uiParams.affC + ',' + uiParams.affD + ',' + uiParams.affE + ',' + uiParams.affF + ']',
         params: {
           a: uiParams.affA, b: uiParams.affB, c: uiParams.affC,
@@ -1161,7 +1161,7 @@
         }
       });
       state.activeFormula = {
-        title: 'Matriks Affine 3×3 (Modul 7)',
+        title: 'Matriks Affine 3×3',
         formula: 'ctx.setTransform(' + uiParams.affA + ', ' + uiParams.affB + ', ' + uiParams.affC + ', ' + uiParams.affD + ', ' + uiParams.affE + ', ' + uiParams.affF + ')',
         matrix: [uiParams.affA, uiParams.affC, uiParams.affE, uiParams.affB, uiParams.affD, uiParams.affF, 0, 0, 1],
         matrixCols: 3
@@ -1173,7 +1173,7 @@
   function renderTabFilter() {
     els.tabControlsContainer.innerHTML =
       '<div class="control-group">' +
-        '<div class="control-group__header"><h4 class="control-group__title">Konvolusi 2D (3×3)</h4><span class="module-pill">Mod 8</span></div>' +
+        '<div class="control-group__header"><h4 class="control-group__title">Konvolusi 2D (3×3)</h4><span class="module-pill">Filter</span></div>' +
         '<select id="selConv" class="select-input">' +
           '<option value="box"' + (uiParams.convKernel === 'box' ? ' selected' : '') + '>Box Blur (pembagi 9)</option>' +
           '<option value="gaussian"' + (uiParams.convKernel === 'gaussian' ? ' selected' : '') + '>Gaussian Blur (pembagi 16)</option>' +
@@ -1188,7 +1188,7 @@
       '</div>' +
 
       '<div class="control-group">' +
-        '<div class="control-group__header"><h4 class="control-group__title">Deteksi Tepi</h4><span class="module-pill">Mod 9</span></div>' +
+        '<div class="control-group__header"><h4 class="control-group__title">Deteksi Tepi</h4><span class="module-pill">Gradien</span></div>' +
         '<select id="selEdge" class="select-input">' +
           '<option value="sobel"' + (uiParams.edgeOp === 'sobel' ? ' selected' : '') + '>Sobel (3×3)</option>' +
           '<option value="prewitt"' + (uiParams.edgeOp === 'prewitt' ? ' selected' : '') + '>Prewitt (3×3)</option>' +
@@ -1214,7 +1214,7 @@
       histCtrl.addLayer({
         type: 'convolution',
         label: def.name,
-        module: 'Mod 8',
+        module: 'Filter',
         summary: uiParams.convStrength + '% • ' + uiParams.convIter + '×',
         params: {
           kernelType: uiParams.convKernel,
@@ -1243,7 +1243,7 @@
       histCtrl.addLayer({
         type: 'edge',
         label: 'Tepi ' + meta.name,
-        module: 'Mod 9',
+        module: 'Gradien',
         summary: uiParams.edgeBinarize ? 'biner T=' + uiParams.edgeThreshold : 'gradien',
         params: {
           operator: uiParams.edgeOp,
@@ -1265,7 +1265,7 @@
       '</div>' +
 
       '<div class="control-group">' +
-        '<div class="control-group__header"><h4 class="control-group__title">Segmentasi &amp; Otsu</h4><span class="module-pill">Mod 11</span></div>' +
+        '<div class="control-group__header"><h4 class="control-group__title">Segmentasi &amp; Otsu</h4><span class="module-pill">Otsu</span></div>' +
         '<label class="control-label"><span>Global Threshold Manual (0–255)</span></label>' +
         '<div class="slider-row"><input type="range" id="rngSegT" min="0" max="255" value="' + uiParams.segThreshold + '"/><input type="number" id="numSegT" class="num-input" min="0" max="255" value="' + uiParams.segThreshold + '"/></div>' +
         '<label class="check-row"><input type="checkbox" id="chkInvertDark"' + (uiParams.invertDark ? ' checked' : '') + '/> Invers Objek Gelap (gray &lt; T)</label>' +
@@ -1276,7 +1276,7 @@
       '</div>' +
 
       '<div class="control-group">' +
-        '<div class="control-group__header"><h4 class="control-group__title">Morfologi Biner</h4><span class="module-pill">Mod 10</span></div>' +
+        '<div class="control-group__header"><h4 class="control-group__title">Morfologi Biner</h4><span class="module-pill">Morfologi</span></div>' +
         '<select id="selMorphOp" class="select-input">' +
           '<option value="erosion"' + (uiParams.morphOp === 'erosion' ? ' selected' : '') + '>Erosion (Logika AND)</option>' +
           '<option value="dilation"' + (uiParams.morphOp === 'dilation' ? ' selected' : '') + '>Dilation (Logika OR)</option>' +
@@ -1304,12 +1304,12 @@
       histCtrl.upsertLiveLayer({
         type: 'threshold',
         label: 'Threshold Manual T=' + v,
-        module: 'Mod 11',
+        module: 'Otsu',
         summary: uiParams.invertDark ? 'gray < T' : 'gray >= T',
         params: { useOtsu: false, threshold: v, invertDarkObject: uiParams.invertDark }
       }, false);
       state.activeFormula = {
-        title: 'Global Thresholding (Modul 11)',
+        title: 'Global Thresholding',
         formula: uiParams.invertDark
           ? 'Objek Gelap: if gray < ' + v + ' -> 255, else 0'
           : 'Normal: if gray >= ' + v + ' -> 255, else 0',
@@ -1326,7 +1326,7 @@
       histCtrl.addLayer({
         type: 'threshold',
         label: 'Threshold T=' + uiParams.segThreshold,
-        module: 'Mod 11',
+        module: 'Otsu',
         summary: uiParams.invertDark ? 'Invers (gray < T)' : 'gray >= T',
         params: { useOtsu: false, threshold: uiParams.segThreshold, invertDarkObject: uiParams.invertDark }
       });
@@ -1339,12 +1339,12 @@
       histCtrl.addLayer({
         type: 'threshold',
         label: 'Otsu Auto T=' + res.threshold,
-        module: 'Mod 11',
+        module: 'Otsu',
         summary: res.histShape + (uiParams.invertDark ? ' • Invers' : ''),
         params: { useOtsu: true, threshold: res.threshold, invertDarkObject: uiParams.invertDark }
       });
       state.activeFormula = {
-        title: 'Metode Otsu Otomatis (Modul 11)',
+        title: 'Metode Otsu Otomatis',
         formula: 'σ²_B(T) = w0 · w1 · (μ0 − μ1)²\nT optimal = ' + res.threshold + ' (' + res.histShape + ')',
         matrix: null
       };
@@ -1386,7 +1386,7 @@
       histCtrl.addLayer({
         type: 'morphology',
         label: morphMod.OP_LABELS[uiParams.morphOp] + ' ' + uiParams.seSize + '×' + uiParams.seSize,
-        module: 'Mod 10',
+        module: 'Morfologi',
         summary: uiParams.seShape === 'cross' ? 'SE Silang' : 'SE Persegi',
         params: {
           operation: uiParams.morphOp,
@@ -1406,7 +1406,7 @@
     uiParams.invertDark = Boolean(layers[1].params.invertDarkObject);
     uiParams.segThreshold = layers[1].params.threshold;
     state.activeFormula = {
-      title: 'Pipeline Bersihkan Scan Teks (Mod 4 → 11 → 10)',
+      title: 'Pipeline Bersihkan Scan Teks (Gray → Otsu → Morfologi)',
       formula: 'Grayscale BT.601 → Otsu (T=' + uiParams.segThreshold + ') → Opening 3×3 → Closing 3×3\nMenghilangkan bintik latar & menutup lubang teks.',
       matrix: morphMod.buildStructuringElement(3, 'square').grid,
       matrixCols: 3,
@@ -1417,7 +1417,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     Section 3: Panduan Modul 1–11 + Silabus
+     Section 3: Panduan Metode & Peta Rumus
      ------------------------------------------------------------------------ */
   var activeGuideCategory = 'all';
 
@@ -1492,44 +1492,44 @@
     switchTab(d.tab || 'color');
 
     if (d.action === 'grayscale_bt601') {
-      histCtrl.addLayer({ type: 'grayscale', label: 'Grayscale ITU-R BT.601', module: 'Mod 4', summary: 'bt601', params: { method: 'bt601' } });
+      histCtrl.addLayer({ type: 'grayscale', label: 'Grayscale ITU-R BT.601', module: 'Warna', summary: 'bt601', params: { method: 'bt601' } });
       renderAll();
     } else if (d.action === 'negative') {
-      histCtrl.addLayer({ type: 'negative', label: 'Invers / Negatif', module: 'Mod 5', summary: '255 − P', params: {} });
+      histCtrl.addLayer({ type: 'negative', label: 'Invers / Negatif', module: 'Titik', summary: '255 − P', params: {} });
       renderAll();
     } else if (d.action === 'quantize_4') {
       uiParams.quantizeLevels = 4;
-      histCtrl.addLayer({ type: 'quantize', label: 'Kuantisasi 4 level', module: 'Silabus', summary: '4 tingkat/kanal', params: { levels: 4 } });
+      histCtrl.addLayer({ type: 'quantize', label: 'Kuantisasi 4 level', module: 'Diskrit', summary: '4 tingkat/kanal', params: { levels: 4 } });
       renderTabColor();
       renderAll();
     } else if (d.action === 'rotate_demo') {
       uiParams.rotateDeg = 18;
-      histCtrl.addLayer({ type: 'geometry', label: 'Rotasi 18°', module: 'Mod 7', summary: 'poros tengah', params: { rotateDeg: 18, pivot: 'center', scaleX: 0.9, scaleY: 0.9 } });
+      histCtrl.addLayer({ type: 'geometry', label: 'Rotasi 18°', module: 'Geometri', summary: 'poros tengah', params: { rotateDeg: 18, pivot: 'center', scaleX: 0.9, scaleY: 0.9 } });
       renderTabGeometry();
       renderAll();
     } else if (d.action === 'gaussian') {
       uiParams.convKernel = 'gaussian';
       uiParams.convIter = 2;
-      histCtrl.addLayer({ type: 'convolution', label: 'Gaussian Blur 3×3', module: 'Mod 8', summary: '100% • 2×', params: { kernelType: 'gaussian', strength: 100, iterations: 2 } });
+      histCtrl.addLayer({ type: 'convolution', label: 'Gaussian Blur 3×3', module: 'Filter', summary: '100% • 2×', params: { kernelType: 'gaussian', strength: 100, iterations: 2 } });
       setFormulaForConv('gaussian');
       renderTabFilter();
       renderAll();
     } else if (d.action === 'edge_sobel') {
       uiParams.edgeOp = 'sobel';
-      histCtrl.addLayer({ type: 'edge', label: 'Tepi Sobel 3×3', module: 'Mod 9', summary: 'gradien', params: { operator: 'sobel', threshold: 60, binarize: false } });
+      histCtrl.addLayer({ type: 'edge', label: 'Tepi Sobel 3×3', module: 'Gradien', summary: 'gradien', params: { operator: 'sobel', threshold: 60, binarize: false } });
       setFormulaForEdge('sobel', false);
       renderTabFilter();
       renderAll();
     } else if (d.action === 'opening_demo') {
-      histCtrl.addLayer({ type: 'threshold', label: 'Otsu + Invers', module: 'Mod 11', summary: 'persiapan biner', params: { useOtsu: true, invertDarkObject: true } });
-      histCtrl.addLayer({ type: 'morphology', label: 'Opening 3×3', module: 'Mod 10', summary: 'SE Persegi', params: { operation: 'opening', seSize: 3, seShape: 'square' } });
+      histCtrl.addLayer({ type: 'threshold', label: 'Otsu + Invers', module: 'Otsu', summary: 'persiapan biner', params: { useOtsu: true, invertDarkObject: true } });
+      histCtrl.addLayer({ type: 'morphology', label: 'Opening 3×3', module: 'Morfologi', summary: 'SE Persegi', params: { operation: 'opening', seSize: 3, seShape: 'square' } });
       setFormulaForSE('opening', 3, 'square');
       renderAll();
     } else if (d.action === 'clean_scan') {
       applyCleanScanPreset();
     } else if (d.action === 'bmp_inspect') {
       state.activeFormula = {
-        title: 'Struktur Header BMP 24-Bit (Modul 6)',
+        title: 'Struktur Header BMP 24-Bit',
         formula: 'Signature "BM" -> Offset 0x0A (54) -> Payload 0x36\nUrutan byte B-G-R & baris bottom-up.',
         matrix: null
       };

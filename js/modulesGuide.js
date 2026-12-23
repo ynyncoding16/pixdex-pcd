@@ -1,6 +1,6 @@
 /* ==========================================================================
    PixDex — modulesGuide.js
-   Data kartu interaktif Panduan Modul 1–11 + Sampling & Kuantisasi
+   Data kartu interaktif Panduan Metode (Dasar s.d. Segmentasi + Sampling & Kuantisasi)
    lengkap dengan rumus inti, API Canvas, kategori filter, dan aksi uji langsung.
    ========================================================================== */
 (function () {
@@ -10,7 +10,7 @@
   var MODULES = [
     {
       id: 'mod-1',
-      num: 'Modul 1',
+      num: 'Metode 01',
       title: 'Pengenalan Citra Digital',
       category: 'fondasi',
       categoryLabel: 'Fondasi',
@@ -23,7 +23,7 @@
     },
     {
       id: 'mod-2',
-      num: 'Modul 2',
+      num: 'Metode 02',
       title: 'Dasar HTML5 Canvas',
       category: 'fondasi',
       categoryLabel: 'Fondasi',
@@ -36,7 +36,7 @@
     },
     {
       id: 'mod-3',
-      num: 'Modul 3',
+      num: 'Metode 03',
       title: 'Akses Buffer Piksel 1D',
       category: 'fondasi',
       categoryLabel: 'Fondasi',
@@ -49,7 +49,7 @@
     },
     {
       id: 'mod-4',
-      num: 'Modul 4',
+      num: 'Metode 04',
       title: 'Konversi Warna & Biner',
       category: 'warna',
       categoryLabel: 'Warna & Titik',
@@ -62,7 +62,7 @@
     },
     {
       id: 'mod-5',
-      num: 'Modul 5',
+      num: 'Metode 05',
       title: 'Operasi Titik (Point)',
       category: 'warna',
       categoryLabel: 'Warna & Titik',
@@ -75,7 +75,7 @@
     },
     {
       id: 'mod-sk',
-      num: 'Silabus',
+      num: 'Ekstra',
       title: 'Sampling & Kuantisasi',
       category: 'warna',
       categoryLabel: 'Warna & Titik',
@@ -88,7 +88,7 @@
     },
     {
       id: 'mod-6',
-      num: 'Modul 6',
+      num: 'Metode 06',
       title: 'Histogram & File BMP 24-Bit',
       category: 'fondasi',
       categoryLabel: 'Fondasi',
@@ -101,7 +101,7 @@
     },
     {
       id: 'mod-7',
-      num: 'Modul 7',
+      num: 'Metode 07',
       title: 'Transformasi Geometri',
       category: 'spasial',
       categoryLabel: 'Spasial & Tepi',
@@ -114,7 +114,7 @@
     },
     {
       id: 'mod-8',
-      num: 'Modul 8',
+      num: 'Metode 08',
       title: 'Konvolusi 2D (Filter)',
       category: 'spasial',
       categoryLabel: 'Spasial & Tepi',
@@ -127,7 +127,7 @@
     },
     {
       id: 'mod-9',
-      num: 'Modul 9',
+      num: 'Metode 09',
       title: 'Deteksi Tepi (Edge)',
       category: 'spasial',
       categoryLabel: 'Spasial & Tepi',
@@ -140,7 +140,7 @@
     },
     {
       id: 'mod-10',
-      num: 'Modul 10',
+      num: 'Metode 10',
       title: 'Morfologi Citra Biner',
       category: 'bentuk',
       categoryLabel: 'Bentuk & Otsu',
@@ -153,7 +153,7 @@
     },
     {
       id: 'mod-11',
-      num: 'Modul 11',
+      num: 'Metode 11',
       title: 'Segmentasi & Metode Otsu',
       category: 'bentuk',
       categoryLabel: 'Bentuk & Otsu',

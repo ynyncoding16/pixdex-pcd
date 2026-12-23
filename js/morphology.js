@@ -1,6 +1,6 @@
 /* ==========================================================================
    PixDex — morphology.js
-   Modul 10: Morfologi Citra Biner
+   Morfologi Citra Biner
    Structuring Element (SE): ukuran 3x3, 5x5, 7x7 | bentuk Persegi / Silang.
    Operasi: Erosion (AND), Dilation (OR), Opening (Erode -> Dilate),
             Closing (Dilate -> Erode). Auto-binerisasi BT.601 bila belum biner.
@@ -130,7 +130,7 @@
   }
 
   /**
-   * Modul 10: Menjalankan operasi morfologi pada ImageData.
+   * Menjalankan operasi morfologi pada ImageData.
    */
   function applyMorphology(src, params) {
     var p = params || {};

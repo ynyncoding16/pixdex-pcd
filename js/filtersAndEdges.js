@@ -1,7 +1,7 @@
 /* ==========================================================================
    PixDex — filtersAndEdges.js
-   Modul 8: Penyaringan Spasial / Konvolusi 2D (clamp-to-edge border)
-   Modul 9: Deteksi Tepi (Roberts Cross 2x2, Prewitt 3x3, Sobel 3x3, Laplacian 3x3)
+   Penyaringan Spasial / Konvolusi 2D (clamp-to-edge border)
+   Deteksi Tepi (Roberts Cross 2x2, Prewitt 3x3, Sobel 3x3, Laplacian 3x3)
    ========================================================================== */
 (function () {
   'use strict';
@@ -17,7 +17,7 @@
     return v;
   }
 
-  // Definisi Kernel Konvolusi 3x3 (Modul 8)
+  // Definisi Kernel Konvolusi 3x3
   var CONV_KERNELS = {
     box: {
       name: 'Box Blur 3×3',
@@ -46,7 +46,7 @@
   };
 
   /**
-   * Modul 8: Konvolusi 2D 3x3 dengan penanganan tepi clamp-to-edge,
+   * Konvolusi 2D 3x3 dengan penanganan tepi clamp-to-edge,
    * iterasi berulang, dan kekuatan blend campuran terhadap citra masukan.
    */
   function applyConvolution(src, params) {
@@ -141,7 +141,7 @@
   };
 
   /**
-   * Modul 9: Deteksi tepi dengan konversi internal Grayscale BT.601,
+   * Deteksi tepi dengan konversi internal Grayscale BT.601,
    * magnitudo gradien M = Math.hypot(Gx, Gy), dan opsional binerisasi tepi.
    */
   function applyEdgeDetection(src, params) {
